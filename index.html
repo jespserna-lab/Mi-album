@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mis Recuerdos</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Hace que parezca una app si la agregas a la pantalla de inicio en iPhone -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+    <header>
+        <h1>📸 Mis Recuerdos</h1>
+        <nav class="categorias">
+            <button class="tab active" data-cat="todas">Todas</button>
+            <button class="tab" data-cat="cine">🎬 Cine</button>
+            <button class="tab" data-cat="salidas">🍻 Salidas</button>
+            <button class="tab" data-cat="comida">🍔 Comida</button>
+            <button class="tab" data-cat="otros">✨ Otros</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Formulario para subir o tomar foto -->
+        <section class="upload-box">
+            <label for="input-foto" class="btn-camara">
+                📷 Tomar Foto o Subir de Galería
+            </label>
+            <!-- En iOS, accept="image/*" abre el menú nativo: Tomar foto / Fototeca -->
+            <input type="file" id="input-foto" accept="image/*" hidden>
+
+            <div id="preview-container" class="hidden">
+                <img id="img-preview" src="" alt="Vista previa">
+                <input type="text" id="titulo-foto" placeholder="Escribe un recuerdo o lugar...">
+                <select id="categoria-foto">
+                    <option value="cine">🎬 Cine</option>
+                    <option value="salidas">🍻 Salidas</option>
+                    <option value="comida">🍔 Comida</option>
+                    <option value="otros">✨ Otros</option>
+                </select>
+                <div class="acciones-preview">
+                    <button id="btn-cancelar" type="button">Cancelar</button>
+                    <button id="btn-guardar" type="button">Guardar Foto</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería de fotos guardadas -->
+        <section id="galeria" class="galeria-grid"></section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
