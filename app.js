@@ -3,7 +3,15 @@ let fotoBase64Actual = null;
 let categoriaFiltro = 'todas';
 
 // 1. Inicializar Base de Datos interna del navegador (IndexedDB)
-const request = indexedDB.open('AlbumRecuerdosDB', 1);
+const firebaseConfig = {
+  apiKey: "AIzaSyC1AqkkxcccXTjKyXh8P_i35IyIaD19_yI",
+  authDomain: "mi-album-938f8.firebaseapp.com",
+  projectId: "mi-album-938f8",
+  storageBucket: "mi-album-938f8.firebasestorage.app",
+  messagingSenderId: "412932382242",
+  appId: "1:412932382242:web:11f9eda3b70ca5c096b47b",
+  measurementId: "G-4S1L2DLRSL"
+};
 
 request.onupgradeneeded = (e) => {
     db = e.target.result;
